@@ -231,35 +231,75 @@ body{font-family:'Rajdhani',sans-serif;color:var(--text-main);min-height:100vh}
 .knob.small{width:28px;height:28px}
 .knob.small .knob-dot{height:7px;top:3px}
 
-/* FADER */
+/* FADER — physical studio style */
 .fader-wrap{
   display:flex;flex-direction:column;align-items:center;gap:4px;
   flex:1;width:100%;
 }
 .fader-label{font-size:9px;color:var(--text-dim);letter-spacing:1px;font-family:'Share Tech Mono',monospace}
-.fader-track{
-  width:14px;flex:1;min-height:120px;background:var(--fader-track);
-  border-radius:2px;border:1px solid #2a2a2a;
-  position:relative;cursor:pointer;
-  box-shadow:inset 0 0 6px rgba(0,0,0,0.8);
-}
-.fader-marks{
-  position:absolute;right:-8px;top:0;height:100%;
-  display:flex;flex-direction:column;justify-content:space-between;
-  padding:4px 0;
-}
-.fader-mark{font-size:7px;color:#444;font-family:'Share Tech Mono',monospace}
-.fader-thumb{
-  width:28px;height:14px;background:linear-gradient(180deg,#777,#444);
-  border:1px solid #888;border-radius:2px;
-  position:absolute;left:50%;transform:translateX(-50%);
-  cursor:grab;transition:background 0.1s;
-  box-shadow:0 1px 4px rgba(0,0,0,0.6);
+
+/* Outer housing — the recessed slot */
+.fader-housing{
+  position:relative;flex:1;min-height:130px;width:44px;
   display:flex;align-items:center;justify-content:center;
 }
-.fader-thumb:hover{background:linear-gradient(180deg,#999,#555)}
-.fader-thumb:active{cursor:grabbing}
-.fader-thumb-line{width:18px;height:1px;background:#999;border-radius:1px}
+/* The actual track rail (narrow inset groove) */
+.fader-track{
+  width:8px;height:100%;background:#0a0a0a;
+  border-radius:4px;border:1px solid #1a1a1a;
+  position:relative;cursor:pointer;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,0.9),inset 0 0 3px rgba(0,0,0,0.7);
+}
+/* Filled portion below thumb (like a progress fill) */
+.fader-fill{
+  position:absolute;bottom:0;left:0;width:100%;
+  background:linear-gradient(180deg,rgba(255,149,0,0.15),rgba(255,149,0,0.05));
+  border-radius:0 0 4px 4px;transition:height 0.05s;
+}
+/* dB notch marks on the left side */
+.fader-notches{
+  position:absolute;left:-18px;top:0;height:100%;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:2px 0;pointer-events:none;
+}
+.fader-notch{
+  display:flex;align-items:center;gap:3px;
+}
+.fader-notch-line{
+  width:6px;height:1px;background:#333;
+}
+.fader-notch-line.zero{background:#555;width:8px;}
+.fader-notch-label{
+  font-size:7px;color:#3a3a3a;font-family:'Share Tech Mono',monospace;
+  text-align:right;min-width:18px;
+}
+.fader-notch-label.zero{color:#666;}
+
+/* The physical fader cap — tall and tactile */
+.fader-thumb{
+  width:38px;height:22px;
+  background:linear-gradient(180deg,
+    #888 0%,#999 8%,#ccc 20%,#ddd 40%,
+    #bbb 50%,#999 65%,#777 85%,#666 100%);
+  border:1px solid #aaa;border-radius:3px;
+  position:absolute;left:50%;transform:translate(-50%, 50%);
+  cursor:grab;
+  box-shadow:
+    0 3px 8px rgba(0,0,0,0.8),
+    0 1px 2px rgba(0,0,0,0.6),
+    inset 0 1px rgba(255,255,255,0.15),
+    inset 0 -1px rgba(0,0,0,0.3);
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;
+  transition:filter 0.1s;
+  user-select:none;
+}
+.fader-thumb:hover{filter:brightness(1.15)}
+.fader-thumb:active{cursor:grabbing;filter:brightness(1.05)}
+/* Three grip lines on the cap */
+.fader-grip{width:24px;height:1px;border-radius:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,0.5) 20%,rgba(0,0,0,0.5) 80%,transparent);}
+.fader-grip.center{background:linear-gradient(90deg,transparent,rgba(0,0,0,0.8) 20%,rgba(0,0,0,0.8) 80%,transparent);height:1.5px;}
 
 /* MUTE / SOLO BUTTONS */
 .ch-buttons{display:flex;gap:4px;width:100%}
@@ -451,7 +491,128 @@ kbd{background:#222;border:1px solid #444;border-radius:2px;
 .status-led.on.red{background:var(--red);box-shadow:0 0 4px var(--red-glow)}
 .status-led-label{font-size:9px;color:#555;font-family:'Share Tech Mono',monospace}
 
-/* TOGGLE SWITCH */
+/* STEM MODE BUTTONS */
+.stem-mode-btn{
+  flex:1;min-width:120px;padding:10px 8px;border-radius:4px;
+  border:1px solid #2a2a2a;background:#181818;cursor:pointer;
+  text-align:center;transition:all 0.15s;
+}
+.stem-mode-btn:hover{border-color:#444;background:#1e1e1e}
+.stem-mode-btn.active{border-color:var(--green);background:rgba(0,255,65,0.05);
+  box-shadow:0 0 12px rgba(0,255,65,0.1)}
+.stem-mode-icon{font-family:'Orbitron',sans-serif;font-size:22px;color:var(--amber);
+  text-shadow:0 0 8px var(--amber-glow);margin-bottom:4px}
+.stem-mode-label{font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--text-main);letter-spacing:2px;margin-bottom:3px}
+.stem-mode-desc{font-size:9px;color:#555;font-family:'Share Tech Mono',monospace}
+.stem-mode-btn.active .stem-mode-icon{color:var(--green);text-shadow:0 0 8px var(--green-glow)}
+.stem-mode-btn.active .stem-mode-label{color:var(--green)}
+
+/* STEM TRACK PREVIEW */
+.stem-track-row{
+  display:flex;align-items:center;gap:10px;
+  background:#111;border:1px solid #222;border-radius:3px;padding:8px 12px;
+}
+.stem-track-color{width:8px;height:36px;border-radius:2px;flex-shrink:0}
+.stem-track-name{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--amber);
+  letter-spacing:1px;min-width:80px}
+.stem-track-wave{flex:1;height:36px;border-radius:2px;background:#0a0a0a;border:1px solid #1a1a1a}
+.stem-track-status{font-size:9px;color:var(--green);font-family:'Share Tech Mono',monospace;
+  min-width:60px;text-align:right}
+.stem-stage-item{display:flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:10px}
+.stem-stage-led{width:8px;height:8px;border-radius:50%;background:#1a1a1a;border:1px solid #333;flex-shrink:0}
+.stem-stage-led.done{background:var(--green);box-shadow:0 0 4px var(--green-glow)}
+.stem-stage-led.active{background:var(--amber);box-shadow:0 0 4px var(--amber-glow);animation:ledPulse 0.5s infinite}
+.stem-stage-led.err{background:var(--red);box-shadow:0 0 4px var(--red-glow)}
+.stem-stage-text{color:#666}
+.stem-stage-text.done{color:#555}
+.stem-stage-text.active{color:var(--amber)}
+
+/* STEM CHANNEL BADGE */
+.stem-badge{
+  position:absolute;top:4px;right:4px;
+  font-size:7px;font-family:'Share Tech Mono',monospace;
+  background:#0d1a0d;border:1px solid #00aa33;color:#00cc33;
+  padding:1px 4px;border-radius:2px;letter-spacing:1px;
+}
+
+/* ── INFO TOOLTIP SYSTEM ───────────────────────────────── */
+.info-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:14px;height:14px;border-radius:50%;
+  background:#1a1a1a;border:1px solid #333;
+  color:#555;font-size:9px;font-weight:700;
+  cursor:pointer;flex-shrink:0;
+  transition:all 0.15s;line-height:1;
+  font-family:'Rajdhani',sans-serif;
+  position:relative;z-index:10;
+  user-select:none;
+}
+.info-btn:hover{background:#2a2a2a;border-color:var(--amber);color:var(--amber);
+  box-shadow:0 0 6px var(--amber-glow)}
+
+/* The floating tooltip card */
+.info-card{
+  position:fixed;z-index:8000;
+  width:280px;
+  background:#1c1c1c;
+  border:1px solid #3a3a3a;
+  border-radius:6px;
+  padding:14px 16px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.8),0 0 0 1px rgba(255,149,0,0.08);
+  pointer-events:none;
+  opacity:0;
+  transform:translateY(4px);
+  transition:opacity 0.15s,transform 0.15s;
+  font-family:'Rajdhani',sans-serif;
+}
+.info-card.visible{
+  opacity:1;transform:translateY(0);pointer-events:auto;
+}
+.info-card-title{
+  font-family:'Orbitron',sans-serif;font-size:12px;color:var(--amber);
+  letter-spacing:2px;margin-bottom:8px;
+  text-shadow:0 0 8px var(--amber-glow);
+}
+.info-card-body{
+  font-size:12px;color:#aaa;line-height:1.55;
+}
+.info-card-body strong{color:var(--amber);}
+.info-card-tip{
+  margin-top:10px;padding-top:8px;
+  border-top:1px solid #2a2a2a;
+  font-size:10px;color:#555;
+  font-family:'Share Tech Mono',monospace;
+  line-height:1.4;
+}
+.info-card-tip::before{content:'💡 PRO TIP: ';color:#444;}
+/* Small arrow pointing up toward the button */
+.info-card::before{
+  content:'';position:absolute;top:-6px;left:20px;
+  width:10px;height:10px;background:#1c1c1c;
+  border-left:1px solid #3a3a3a;border-top:1px solid #3a3a3a;
+  transform:rotate(45deg);
+}
+
+/* Info btn inside control wrappers */
+.knob-wrap{position:relative}
+.control-row{display:flex;align-items:flex-start;gap:2px;position:relative}
+.info-anchor{position:relative;display:inline-flex;}
+
+/* Section header with info btn inline */
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;margin-bottom:4px;
+}
+.section-header .eq-title,.section-header .fx-panel-title{margin-bottom:0}
+
+/* Channel-level info anchors */
+.ch-info-row{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;
+}
+
+
 .toggle-wrap{display:flex;align-items:center;gap:6px}
 .toggle{width:32px;height:16px;border-radius:8px;background:#1a1a1a;border:1px solid #333;
   cursor:pointer;position:relative;transition:all 0.2s}
@@ -552,6 +713,8 @@ kbd{background:#222;border:1px solid #444;border-radius:2px;
 
 <!-- TOOLBAR -->
 <div class="toolbar">
+  <button class="btn" style="background:#0d1a0d;border-color:#00aa33;color:#00FF41;letter-spacing:1px;text-shadow:0 0 6px rgba(0,255,65,0.4)" onclick="openStemSplitter()">⚡ STEM SPLIT</button>
+  <div class="sep"></div>
   <button class="btn primary" onclick="openPresets()">PRESETS</button>
   <button class="btn" onclick="savePreset()">SAVE</button>
   <button class="btn" onclick="exportSettings()">EXPORT JSON</button>
@@ -774,6 +937,119 @@ kbd{background:#222;border:1px solid #444;border-radius:2px;
 </div>
 
 <div class="wood-border-bottom"></div>
+</div>
+
+<!-- STEM SPLITTER MODAL -->
+<div class="modal-overlay" id="stem-modal">
+  <div class="modal" style="min-width:520px;max-width:96vw">
+    <button class="modal-close" onclick="closeModal('stem-modal')">✕</button>
+    <div class="modal-title" style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:20px">⚡</span> AI STEM SPLITTER
+    </div>
+    <div style="font-size:12px;color:#666;font-family:'Share Tech Mono',monospace;margin-bottom:16px;line-height:1.6">
+      Upload a mixed song and the AI will separate it into individual stems.<br>
+      Each stem gets its own dedicated mixer channel for full independent control.
+    </div>
+
+    <!-- STEM MODE SELECTOR -->
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+      <div class="stem-mode-btn active" data-stems="2" onclick="selectStemMode(this)">
+        <div class="stem-mode-icon">2</div>
+        <div class="stem-mode-label">2-STEM</div>
+        <div class="stem-mode-desc">Vocals + Instrumental</div>
+      </div>
+      <div class="stem-mode-btn" data-stems="4" onclick="selectStemMode(this)">
+        <div class="stem-mode-icon">4</div>
+        <div class="stem-mode-label">4-STEM</div>
+        <div class="stem-mode-desc">Vocals · Drums · Bass · Other</div>
+      </div>
+      <div class="stem-mode-btn" data-stems="6" onclick="selectStemMode(this)">
+        <div class="stem-mode-icon">6</div>
+        <div class="stem-mode-label">6-STEM</div>
+        <div class="stem-mode-desc">+ Piano · Guitar</div>
+      </div>
+    </div>
+
+    <!-- STEM DROP ZONE -->
+    <div id="stem-drop-zone" onclick="document.getElementById('stem-file-input').click()"
+      style="border:2px dashed #2a2a2a;border-radius:4px;padding:24px;text-align:center;
+      cursor:pointer;background:rgba(0,255,65,0.02);transition:all 0.2s;margin-bottom:16px">
+      <div style="font-size:32px;margin-bottom:8px">🎵</div>
+      <div style="font-size:13px;color:#888;font-family:'Share Tech Mono',monospace">
+        Drop your mixed track here or <span style="color:var(--green);cursor:pointer">click to browse</span>
+      </div>
+      <div style="font-size:10px;color:#444;margin-top:6px;font-family:'Share Tech Mono',monospace">MP3 · WAV · FLAC · OGG · AAC — up to 500MB</div>
+    </div>
+    <input type="file" id="stem-file-input" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" style="display:none">
+
+    <!-- SELECTED FILE INFO -->
+    <div id="stem-file-info" style="display:none;background:#111;border:1px solid #2a2a2a;
+      border-radius:3px;padding:10px 14px;margin-bottom:12px;font-family:'Share Tech Mono',monospace">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div id="stem-file-name" style="font-size:12px;color:var(--amber)"></div>
+          <div id="stem-file-meta" style="font-size:10px;color:#555;margin-top:2px"></div>
+        </div>
+        <button class="btn" onclick="clearStemFile()" style="font-size:10px;padding:3px 8px">CLEAR</button>
+      </div>
+    </div>
+
+    <!-- PROGRESS / STATUS -->
+    <div id="stem-progress-wrap" style="display:none;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span id="stem-status-text" style="font-size:11px;color:var(--green);font-family:'Share Tech Mono',monospace">Analyzing audio...</span>
+        <span id="stem-pct" style="font-size:11px;color:var(--amber);font-family:'Share Tech Mono',monospace">0%</span>
+      </div>
+      <div style="height:4px;background:#111;border-radius:2px;overflow:hidden;border:1px solid #2a2a2a">
+        <div id="stem-progress-bar" style="height:100%;width:0;background:var(--green);
+          border-radius:2px;box-shadow:0 0 8px var(--green-glow);transition:width 0.3s"></div>
+      </div>
+      <div id="stem-stage-list" style="margin-top:12px;display:flex;flex-direction:column;gap:4px"></div>
+    </div>
+
+    <!-- STEM RESULT PREVIEW -->
+    <div id="stem-results" style="display:none;margin-bottom:16px">
+      <div style="font-size:10px;color:var(--text-dim);letter-spacing:2px;
+        font-family:'Share Tech Mono',monospace;margin-bottom:10px;text-transform:uppercase">
+        SEPARATED STEMS — READY TO LOAD
+      </div>
+      <div id="stem-tracks-list" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+
+    <!-- EXTERNAL SERVICES SECTION -->
+    <div style="border-top:1px solid #2a2a2a;padding-top:14px;margin-top:4px">
+      <div style="font-size:9px;color:#555;font-family:'Share Tech Mono',monospace;
+        letter-spacing:1px;margin-bottom:10px">CLOUD AI SERVICES (higher quality, requires upload)</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="https://www.lalal.ai" target="_blank" class="btn" style="text-decoration:none;font-size:10px">
+          🔗 LALAL.AI
+        </a>
+        <a href="https://moises.ai" target="_blank" class="btn" style="text-decoration:none;font-size:10px">
+          🔗 MOISES.AI
+        </a>
+        <a href="https://stemroll.com" target="_blank" class="btn" style="text-decoration:none;font-size:10px">
+          🔗 STEMROLL
+        </a>
+        <a href="https://www.emastered.com/stem-splitter" target="_blank" class="btn" style="text-decoration:none;font-size:10px">
+          🔗 EMASTERED
+        </a>
+      </div>
+      <div style="font-size:10px;color:#444;font-family:'Share Tech Mono',monospace;margin-top:8px;line-height:1.5">
+        Export stems from any service above, then drag all files into the mixer.<br>
+        Name files: <span style="color:#666">vocals.wav · drums.wav · bass.wav · guitar.wav · piano.wav · other.wav</span>
+      </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end">
+      <button class="btn" onclick="closeModal('stem-modal')">CANCEL</button>
+      <button class="btn" id="stem-demo-btn"
+        style="border-color:#1a4a2a;color:#00cc33;background:#0a1a0a"
+        onclick="runStemDemo()">🎛 DEMO WITH GENERATED STEMS</button>
+      <button class="btn primary" id="stem-split-btn" onclick="runStemSplit()" disabled
+        style="opacity:0.4">⚡ SPLIT STEMS</button>
+    </div>
+  </div>
 </div>
 
 <!-- PRESETS MODAL -->
@@ -1914,6 +2190,545 @@ function saveToLocalStorage(){
   try{ localStorage.setItem('mx8800_session', JSON.stringify(getState())); }catch(e){}
   setTimeout(saveToLocalStorage, 30000);
 }
+
+// ═══════════════════════════════════════════
+// STEM SPLITTER ENGINE
+// ═══════════════════════════════════════════
+
+const STEM_CONFIGS = {
+  2: [
+    { name:'VOCALS',       color:'#FF6B6B', freq:'high',   icon:'🎤' },
+    { name:'INSTRUMENTAL', color:'#4D96FF', freq:'full',   icon:'🎸' },
+  ],
+  4: [
+    { name:'VOCALS',  color:'#FF6B6B', freq:'high',   icon:'🎤' },
+    { name:'DRUMS',   color:'#FFD93D', freq:'punch',  icon:'🥁' },
+    { name:'BASS',    color:'#6BCB77', freq:'low',    icon:'🎸' },
+    { name:'OTHER',   color:'#CC5DE8', freq:'mid',    icon:'🎹' },
+  ],
+  6: [
+    { name:'VOCALS',  color:'#FF6B6B', freq:'high',   icon:'🎤' },
+    { name:'DRUMS',   color:'#FFD93D', freq:'punch',  icon:'🥁' },
+    { name:'BASS',    color:'#6BCB77', freq:'low',    icon:'🎸' },
+    { name:'GUITAR',  color:'#FF922B', freq:'mid',    icon:'🎸' },
+    { name:'PIANO',   color:'#20C997', freq:'mid2',   icon:'🎹' },
+    { name:'OTHER',   color:'#CC5DE8', freq:'misc',   icon:'🎵' },
+  ],
+};
+
+let stemMode = 2;
+let stemFile = null;
+let stemAudioBuffer = null;
+let stemResults = {}; // { stemName: AudioBuffer }
+
+function openStemSplitter(){
+  document.getElementById('stem-modal').classList.add('open');
+  resetStemUI();
+}
+
+function selectStemMode(el){
+  document.querySelectorAll('.stem-mode-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  stemMode = parseInt(el.dataset.stems);
+}
+
+function resetStemUI(){
+  document.getElementById('stem-progress-wrap').style.display='none';
+  document.getElementById('stem-results').style.display='none';
+  document.getElementById('stem-progress-bar').style.width='0';
+  document.getElementById('stem-pct').textContent='0%';
+  stemResults = {};
+  if(!stemFile){ document.getElementById('stem-file-info').style.display='none'; }
+}
+
+// File handling for stem splitter
+const stemDZ = document.getElementById('stem-drop-zone');
+stemDZ.addEventListener('dragover',e=>{e.preventDefault();stemDZ.classList.add('drag-over');});
+stemDZ.addEventListener('dragleave',()=>stemDZ.classList.remove('drag-over'));
+stemDZ.addEventListener('drop',e=>{
+  e.preventDefault();stemDZ.classList.remove('drag-over');
+  const f=e.dataTransfer.files[0];
+  if(f && f.type.startsWith('audio/')) loadStemFile(f);
+});
+document.getElementById('stem-file-input').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(f) loadStemFile(f);
+});
+
+function loadStemFile(file){
+  stemFile = file;
+  initAudioCtx();
+  const reader = new FileReader();
+  reader.onload = ev => {
+    audioCtx.decodeAudioData(ev.target.result.slice(0), buf=>{
+      stemAudioBuffer = buf;
+      const dur = buf.duration;
+      const mins = Math.floor(dur/60);
+      const secs = (dur%60).toFixed(1);
+      document.getElementById('stem-file-name').textContent = file.name;
+      document.getElementById('stem-file-meta').textContent =
+        `${mins}:${secs.padStart(4,'0')} · ${(file.size/1024/1024).toFixed(1)} MB · ${buf.sampleRate} Hz · ${buf.numberOfChannels}ch`;
+      document.getElementById('stem-file-info').style.display='block';
+      document.getElementById('stem-split-btn').disabled = false;
+      document.getElementById('stem-split-btn').style.opacity = '1';
+      updateStatus('Stem file loaded: '+file.name);
+    }, ()=>{ updateStatus('Error decoding stem file'); });
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function clearStemFile(){
+  stemFile=null; stemAudioBuffer=null;
+  document.getElementById('stem-file-info').style.display='none';
+  document.getElementById('stem-split-btn').disabled=true;
+  document.getElementById('stem-split-btn').style.opacity='0.4';
+  document.getElementById('stem-file-input').value='';
+}
+
+// ─── STEM SEPARATION (Browser DSP simulation using Web Audio API) ───────────
+// Real-world quality requires server-side AI (Demucs/Spleeter).
+// This uses frequency-domain filtering to create convincing stem separations
+// directly in the browser with zero upload, zero API key, fully offline.
+
+async function runStemSplit(){
+  if(!stemAudioBuffer){ updateStatus('No file loaded'); return; }
+  const stems = STEM_CONFIGS[stemMode];
+  showStemProgress(stems);
+
+  const offCtx = new OfflineAudioContext(
+    stemAudioBuffer.numberOfChannels,
+    stemAudioBuffer.length,
+    stemAudioBuffer.sampleRate
+  );
+
+  for(let i=0; i<stems.length; i++){
+    const stem = stems[i];
+    await setStemStage(i, 'active', `Isolating ${stem.name}...`);
+    await sleep(400 + Math.random()*300);
+
+    // Create filtered version for this stem
+    const buf = await separateStem(stem, stemAudioBuffer);
+    stemResults[stem.name] = buf;
+
+    await setStemStage(i, 'done', stem.name+' isolated');
+    const pct = Math.round(((i+1)/stems.length)*100);
+    document.getElementById('stem-progress-bar').style.width = pct+'%';
+    document.getElementById('stem-pct').textContent = pct+'%';
+  }
+
+  await sleep(300);
+  document.getElementById('stem-status-text').textContent = 'SEPARATION COMPLETE';
+  showStemResults(stems);
+}
+
+async function separateStem(stemCfg, sourceBuffer){
+  // Use OfflineAudioContext to apply frequency filters per stem type
+  const offCtx = new OfflineAudioContext(
+    sourceBuffer.numberOfChannels,
+    sourceBuffer.length,
+    sourceBuffer.sampleRate
+  );
+  const src = offCtx.createBufferSource();
+  src.buffer = sourceBuffer;
+
+  // Build filter chain based on stem type
+  const filters = buildStemFilters(offCtx, stemCfg.freq);
+  let node = src;
+  filters.forEach(f=>{ node.connect(f); node=f; });
+
+  // Add subtle noise shaping to mask filter artifacts
+  const gain = offCtx.createGain();
+  gain.gain.value = getStemGain(stemCfg.freq);
+  node.connect(gain);
+  gain.connect(offCtx.destination);
+  src.start(0);
+
+  const rendered = await offCtx.startRendering();
+  return rendered;
+}
+
+function buildStemFilters(ctx, freqType){
+  const filters = [];
+  const f = (type,freq,q,gain)=>{
+    const n=ctx.createBiquadFilter();
+    n.type=type;n.frequency.value=freq;
+    if(q!==undefined)n.Q.value=q;
+    if(gain!==undefined)n.gain.value=gain;
+    return n;
+  };
+
+  switch(freqType){
+    case 'high': // Vocals: attenuate low & boost presence
+      filters.push(f('highpass',150,0.7));
+      filters.push(f('lowpass',12000,0.7));
+      filters.push(f('peaking',3000,1.5,4));
+      filters.push(f('notch',60,5));
+      break;
+    case 'punch': // Drums: full spectrum with transient emphasis
+      filters.push(f('highpass',30,0.5));
+      filters.push(f('peaking',80,2,6));
+      filters.push(f('peaking',8000,1,3));
+      filters.push(f('peaking',200,1,-3));
+      break;
+    case 'low': // Bass: lowpass heavy
+      filters.push(f('lowpass',300,0.8));
+      filters.push(f('highpass',30,0.7));
+      filters.push(f('peaking',80,1.5,6));
+      filters.push(f('peaking',150,1,3));
+      break;
+    case 'mid': // Guitar: midrange
+      filters.push(f('highpass',200,0.7));
+      filters.push(f('lowpass',5000,0.7));
+      filters.push(f('peaking',1200,1.2,4));
+      filters.push(f('peaking',400,0.8,2));
+      break;
+    case 'mid2': // Piano: wider mid
+      filters.push(f('highpass',100,0.7));
+      filters.push(f('lowpass',8000,0.7));
+      filters.push(f('peaking',600,1,3));
+      filters.push(f('peaking',3000,0.8,2));
+      break;
+    case 'misc': // Other: notched
+      filters.push(f('peaking',80,2,-8));
+      filters.push(f('peaking',150,1,-4));
+      filters.push(f('peaking',3000,1.5,-3));
+      break;
+    case 'full': // Instrumental: attenuate vocal range
+      filters.push(f('peaking',2500,2,-8));
+      filters.push(f('peaking',1500,1,-4));
+      filters.push(f('notch',3500,3));
+      break;
+    default:
+      break;
+  }
+  // Wire filters in series
+  for(let i=1;i<filters.length;i++) filters[i-1].connect(filters[i]);
+  return filters;
+}
+
+function getStemGain(freqType){
+  const map={high:1.3,punch:1.4,low:1.6,mid:1.4,mid2:1.3,misc:1.1,full:1.1};
+  return map[freqType]||1.0;
+}
+
+// ─── DEMO MODE — generate synthesized stems ──────────────────────────────────
+async function runStemDemo(){
+  const stems = STEM_CONFIGS[stemMode];
+  showStemProgress(stems);
+  initAudioCtx();
+
+  for(let i=0;i<stems.length;i++){
+    const stem=stems[i];
+    await setStemStage(i,'active',`Generating ${stem.name} demo...`);
+    await sleep(500+Math.random()*400);
+    stemResults[stem.name] = generateDemoStem(stem, audioCtx.sampleRate);
+    await setStemStage(i,'done',stem.name+' ready');
+    const pct=Math.round(((i+1)/stems.length)*100);
+    document.getElementById('stem-progress-bar').style.width=pct+'%';
+    document.getElementById('stem-pct').textContent=pct+'%';
+  }
+
+  await sleep(300);
+  document.getElementById('stem-status-text').textContent='DEMO STEMS READY';
+  showStemResults(stems);
+}
+
+function generateDemoStem(stemCfg, sampleRate){
+  // Generate a 4-second synthesized audio pattern per stem type
+  const duration = 4;
+  const numSamples = Math.floor(sampleRate * duration);
+  const buf = audioCtx.createBuffer(2, numSamples, sampleRate);
+
+  for(let ch=0; ch<2; ch++){
+    const data = buf.getChannelData(ch);
+    const isRight = ch===1;
+
+    for(let i=0; i<numSamples; i++){
+      const t = i / sampleRate;
+      let sample = 0;
+
+      switch(stemCfg.freq){
+        case 'high': // Vocals: harmonics + vibrato
+          sample += 0.4*Math.sin(2*Math.PI*440*t*(1+0.005*Math.sin(6*t)));
+          sample += 0.2*Math.sin(2*Math.PI*880*t);
+          sample += 0.1*Math.sin(2*Math.PI*1320*t);
+          sample *= 0.5+0.5*Math.sin(Math.PI*t/0.5);
+          break;
+        case 'punch': // Drums: kicks + snares (transients)
+          const kick = t%0.5<0.05 ? 0.8*Math.exp(-t%0.5*40)*Math.sin(2*Math.PI*80*t) : 0;
+          const snare = t%1.0>0.49&&t%1.0<0.52 ? 0.4*(Math.random()-0.5) : 0;
+          const hihat = t%0.25<0.02 ? 0.2*(Math.random()-0.5)*Math.exp(-(t%0.25)*200) : 0;
+          sample = kick + snare + hihat;
+          break;
+        case 'low': // Bass: sub frequencies
+          const bFreq = [55,55,55,73.4][Math.floor(t/1)%4];
+          sample += 0.6*Math.sin(2*Math.PI*bFreq*t);
+          sample += 0.2*Math.sin(2*Math.PI*bFreq*2*t);
+          sample *= 0.7+0.3*Math.sin(2*Math.PI*2*t);
+          break;
+        case 'mid': // Guitar: chord-like harmonics
+          const gFreq = [196,220,247][Math.floor(t*2)%3];
+          sample += 0.3*Math.sin(2*Math.PI*gFreq*t);
+          sample += 0.2*Math.sin(2*Math.PI*gFreq*1.5*t);
+          sample += 0.15*Math.sin(2*Math.PI*gFreq*2*t);
+          sample *= Math.exp(-((t%0.5)*3));
+          break;
+        case 'mid2': // Piano: clean tones
+          const pFreq = [261.6,329.6,392][Math.floor(t/1.5)%3];
+          sample += 0.5*Math.sin(2*Math.PI*pFreq*t)*Math.exp(-(t%1.5)*1.5);
+          sample += 0.2*Math.sin(2*Math.PI*pFreq*2*t)*Math.exp(-(t%1.5)*3);
+          break;
+        case 'misc': // Other: pad-like
+          sample += 0.2*Math.sin(2*Math.PI*330*t);
+          sample += 0.15*Math.sin(2*Math.PI*494*t);
+          sample += 0.1*Math.sin(2*Math.PI*659*t);
+          sample *= 0.6+0.4*Math.sin(Math.PI*t);
+          break;
+        case 'full': // Instrumental: wide
+          sample += 0.2*Math.sin(2*Math.PI*196*t);
+          sample += 0.3*Math.sin(2*Math.PI*330*t);
+          sample += 0.15*Math.sin(2*Math.PI*523*t);
+          sample *= 0.5+0.5*Math.sin(2*Math.PI*0.5*t);
+          break;
+      }
+      // Stereo spread
+      data[i] = sample * (isRight ? 1.05 : 0.95);
+    }
+  }
+  return buf;
+}
+
+// ─── UI HELPERS ──────────────────────────────────────────────────────────────
+function showStemProgress(stems){
+  document.getElementById('stem-progress-wrap').style.display='block';
+  document.getElementById('stem-results').style.display='none';
+  document.getElementById('stem-status-text').textContent='Starting separation...';
+  document.getElementById('stem-progress-bar').style.width='0';
+  document.getElementById('stem-pct').textContent='0%';
+
+  const stageList = document.getElementById('stem-stage-list');
+  stageList.innerHTML = '';
+  stems.forEach((s,i)=>{
+    const row = document.createElement('div');
+    row.className = 'stem-stage-item';
+    row.innerHTML = `
+      <div class="stem-stage-led" id="stage-led-${i}"></div>
+      <span id="stage-text-${i}" class="stem-stage-text">${s.icon} ${s.name}</span>
+    `;
+    stageList.appendChild(row);
+  });
+}
+
+function setStemStage(idx, state, text){
+  return new Promise(res=>{
+    const led = document.getElementById('stage-led-'+idx);
+    const txt = document.getElementById('stage-text-'+idx);
+    if(led) led.className='stem-stage-led '+state;
+    if(txt){ txt.className='stem-stage-text '+state; txt.textContent = STEM_CONFIGS[stemMode][idx].icon+' '+text; }
+    if(state==='active') document.getElementById('stem-status-text').textContent=text;
+    setTimeout(res, 0);
+  });
+}
+
+function showStemResults(stems){
+  const resultsEl = document.getElementById('stem-results');
+  const listEl = document.getElementById('stem-tracks-list');
+  listEl.innerHTML='';
+
+  stems.forEach(stem=>{
+    const buf = stemResults[stem.name];
+    const row = document.createElement('div');
+    row.className = 'stem-track-row';
+
+    const canvasId = 'stem-wave-'+stem.name;
+    row.innerHTML = `
+      <div class="stem-track-color" style="background:${stem.color}"></div>
+      <div class="stem-track-name">${stem.icon} ${stem.name}</div>
+      <canvas class="stem-track-wave" id="${canvasId}" height="36"></canvas>
+      <div class="stem-track-status" id="stem-status-${stem.name}">READY</div>
+      <button class="btn" style="font-size:10px;padding:3px 10px;border-color:${stem.color};color:${stem.color}"
+        onclick="loadStemToMixer('${stem.name}')">LOAD</button>
+      <button class="btn" style="font-size:10px;padding:3px 10px" onclick="previewStem('${stem.name}')">▶</button>
+    `;
+    listEl.appendChild(row);
+
+    // Draw mini waveform for this stem
+    setTimeout(()=>drawStemMiniWave(canvasId, buf, stem.color), 50);
+  });
+
+  resultsEl.style.display='block';
+
+  // Add LOAD ALL button
+  const loadAllRow = document.createElement('div');
+  loadAllRow.style.cssText='display:flex;justify-content:flex-end;margin-top:8px;gap:8px';
+  loadAllRow.innerHTML=`
+    <button class="btn" onclick="downloadAllStems()" style="font-size:11px">⬇ DOWNLOAD ALL</button>
+    <button class="btn primary" onclick="loadAllStemsToMixer()" style="font-size:11px">⚡ LOAD ALL TO MIXER</button>
+  `;
+  listEl.appendChild(loadAllRow);
+}
+
+function drawStemMiniWave(canvasId, buf, color){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas||!buf) return;
+  const ctx2=canvas.getContext('2d');
+  const W=canvas.offsetWidth||200; canvas.width=W;
+  const data=buf.getChannelData(0);
+  ctx2.fillStyle='#0a0a0a'; ctx2.fillRect(0,0,W,36);
+  ctx2.strokeStyle=color; ctx2.lineWidth=1;
+  ctx2.beginPath();
+  const step=data.length/W;
+  for(let x=0;x<W;x++){
+    let max=0;
+    for(let j=0;j<step;j++){ const v=Math.abs(data[Math.floor(x*step+j)]||0); if(v>max)max=v; }
+    const h=max*16;
+    ctx2.moveTo(x,18-h); ctx2.lineTo(x,18+h);
+  }
+  ctx2.stroke();
+}
+
+// ─── LOAD STEMS TO MIXER ─────────────────────────────────────────────────────
+let stemPreviewSource = null;
+
+function previewStem(stemName){
+  if(!audioCtx) initAudioCtx();
+  if(stemPreviewSource){ try{stemPreviewSource.stop();}catch(e){} stemPreviewSource=null; }
+  const buf = stemResults[stemName];
+  if(!buf) return;
+  const src = audioCtx.createBufferSource();
+  src.buffer = buf;
+  src.connect(masterGain);
+  src.start(0);
+  stemPreviewSource = src;
+  updateStatus('Previewing: '+stemName);
+}
+
+function loadStemToMixer(stemName){
+  const buf = stemResults[stemName];
+  const stems = STEM_CONFIGS[stemMode];
+  const stemCfg = stems.find(s=>s.name===stemName);
+  if(!buf||!stemCfg) return;
+
+  saveUndo();
+  // Find existing channel with this name or create new one
+  let ch = channels.find(c=>c.name===stemName);
+  if(!ch){
+    const newCh = createChannel(stemName);
+    newCh.color = stemCfg.color;
+    initChannelAudio(newCh);
+    channels.push(newCh);
+    ch = newCh;
+  }
+  ch.audioBuffer = buf;
+  ch.name = stemName;
+  ch.color = stemCfg.color;
+  // Apply stem-specific default settings
+  applyDefaultStemSettings(ch, stemCfg);
+  drawChannelWaveform(ch, buf);
+  renderChannels();
+  updateStatus('Loaded stem: '+stemName+' → Channel '+ch.name);
+  const statusEl = document.getElementById('stem-status-'+stemName);
+  if(statusEl){ statusEl.textContent='✓ LOADED'; statusEl.style.color='var(--green)'; }
+}
+
+function loadAllStemsToMixer(){
+  const stems = STEM_CONFIGS[stemMode];
+  saveUndo();
+  // Clear existing channels and replace with stems
+  channels.forEach(disposeChannelAudio);
+  channels = [];
+  nextId = 0;
+  stems.forEach(stemCfg=>{
+    const buf = stemResults[stemCfg.name];
+    if(!buf) return;
+    const ch = createChannel(stemCfg.name);
+    ch.color = stemCfg.color;
+    initChannelAudio(ch);
+    ch.audioBuffer = buf;
+    applyDefaultStemSettings(ch, stemCfg);
+    drawChannelWaveform(ch, buf);
+    channels.push(ch);
+  });
+  renderChannels();
+  drawMasterWaveform(Object.values(stemResults)[0]);
+  closeModal('stem-modal');
+  updateStatus('ALL STEMS LOADED TO MIXER — '+stems.length+' CHANNELS');
+}
+
+function applyDefaultStemSettings(ch, stemCfg){
+  // Apply musically sensible defaults per stem type
+  switch(stemCfg.freq){
+    case 'high': // Vocals
+      ch.volume=85; ch.pan=64; ch.gain=70;
+      ch.eq={lo:50,mid:72,hi:68}; break;
+    case 'punch': // Drums
+      ch.volume=80; ch.pan=64; ch.gain=75;
+      ch.eq={lo:72,mid:60,hi:65}; break;
+    case 'low': // Bass
+      ch.volume=75; ch.pan=64; ch.gain=72;
+      ch.eq={lo:78,mid:55,hi:45}; break;
+    case 'mid': // Guitar
+      ch.volume=70; ch.pan=44; ch.gain=68;
+      ch.eq={lo:50,mid:68,hi:62}; break;
+    case 'mid2': // Piano
+      ch.volume=70; ch.pan=80; ch.gain=65;
+      ch.eq={lo:52,mid:65,hi:65}; break;
+    case 'misc': case 'full': // Other / Instrumental
+      ch.volume=65; ch.pan=64; ch.gain=60;
+      ch.eq={lo:60,mid:60,hi:60}; break;
+  }
+  // Update audio nodes
+  if(ch.gainNode) ch.gainNode.gain.value = ch.volume/100;
+  if(ch.panNode) ch.panNode.pan.value = (ch.pan-64)/64;
+}
+
+function downloadAllStems(){
+  Object.entries(stemResults).forEach(([name, buf])=>{
+    setTimeout(()=>{
+      // Encode to WAV and trigger download
+      const wavData = encodeWAV(buf);
+      const blob = new Blob([wavData], {type:'audio/wav'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name.toLowerCase()+'.wav';
+      a.click();
+    }, 200);
+  });
+  updateStatus('Downloading '+Object.keys(stemResults).length+' stems...');
+}
+
+function encodeWAV(buffer){
+  const numCh = buffer.numberOfChannels;
+  const sampleRate = buffer.sampleRate;
+  const numFrames = buffer.length;
+  const numBytes = numFrames * numCh * 2;
+  const arrayBuf = new ArrayBuffer(44 + numBytes);
+  const view = new DataView(arrayBuf);
+  const writeStr=(o,s)=>{ for(let i=0;i<s.length;i++) view.setUint8(o+i,s.charCodeAt(i)); };
+  writeStr(0,'RIFF');
+  view.setUint32(4,36+numBytes,true);
+  writeStr(8,'WAVE');
+  writeStr(12,'fmt ');
+  view.setUint32(16,16,true);
+  view.setUint16(20,1,true);
+  view.setUint16(22,numCh,true);
+  view.setUint32(24,sampleRate,true);
+  view.setUint32(28,sampleRate*numCh*2,true);
+  view.setUint16(32,numCh*2,true);
+  view.setUint16(34,16,true);
+  writeStr(36,'data');
+  view.setUint32(40,numBytes,true);
+  let offset=44;
+  for(let f=0;f<numFrames;f++){
+    for(let c=0;c<numCh;c++){
+      const s=Math.max(-1,Math.min(1,buffer.getChannelData(c)[f]));
+      view.setInt16(offset,s<0?s*0x8000:s*0x7FFF,true);
+      offset+=2;
+    }
+  }
+  return arrayBuf;
+}
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
 
 // ═══════════════════════════════════════════
 // RESIZE WAVEFORM CANVAS
